@@ -5,12 +5,18 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$ROOT_DIR"
 
+CALLER_OFFLINE_MODE="${OFFLINE_MODE:-}"
+
 if [ ! -f .env ] && [ -f .env.example ]; then
     cp .env.example .env
 fi
 
 if [ -f .env ]; then
     set -a; source .env; set +a
+fi
+
+if [ -n "$CALLER_OFFLINE_MODE" ]; then
+    export OFFLINE_MODE="$CALLER_OFFLINE_MODE"
 fi
 
 RED='\033[0;31m'

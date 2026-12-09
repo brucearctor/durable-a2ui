@@ -148,6 +148,11 @@ func main() {
 	// ── Self-Contained Scenario Modules ────────────────────────────────
 	// Tab 1: Fragile vs. Durable Order Tracking
 	order.RegisterRoutes(mux, tc, streamTopicSSE)
+	clientsCountHandler := func(w http.ResponseWriter, r *http.Request) {
+		a2ui.WriteJSON(w, map[string]any{"count": subTracker.Count(r.PathValue("workflowId"))})
+	}
+	mux.HandleFunc("GET /api/sessions/{workflowId}/clients", clientsCountHandler)
+	mux.HandleFunc("GET /api/orders/{workflowId}/clients", clientsCountHandler)
 	RegisterFragileRoutes(mux, wm)
 
 	// Tab 2: Dual-Surface Approval & Room Quorum
