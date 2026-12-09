@@ -133,7 +133,8 @@ func NewResilientSREModelFactory() googleadk.ModelFactory {
 		if apiKey == "" {
 			apiKey = os.Getenv("GEMINI_API_KEY")
 		}
-		if apiKey != "" && strings.ToLower(os.Getenv("OFFLINE_MODE")) != "true" {
+		useVertex := strings.EqualFold(os.Getenv("GOOGLE_GENAI_USE_VERTEXAI"), "true")
+		if (apiKey != "" || useVertex) && strings.ToLower(os.Getenv("OFFLINE_MODE")) != "true" {
 			live, err := gemini.NewModel(ctx, "gemini-2.5-flash", nil)
 			if err == nil {
 				return &sreHybridLLM{name: name, live: live, fallback: fallback}, nil

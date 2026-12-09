@@ -42,6 +42,8 @@ if [ "${OFFLINE_MODE:-false}" = "true" ]; then
     echo -e "${YELLOW}Mode:${NC} 100% Offline Stage-Safe Mode (OFFLINE_MODE=true)"
 elif [ -n "${GOOGLE_API_KEY:-}" ]; then
     echo -e "${GREEN}Mode:${NC} Live Gemini 2.5 Flash (GOOGLE_API_KEY set, automatic offline fallback)"
+elif [ "${GOOGLE_GENAI_USE_VERTEXAI:-false}" = "true" ]; then
+    echo -e "${GREEN}Mode:${NC} Live Gemini 2.5 Flash via Vertex AI ADC (project=${GOOGLE_CLOUD_PROJECT:-default}, automatic offline fallback)"
 else
     echo -e "${YELLOW}Mode:${NC} Offline Deterministic Engine (GOOGLE_API_KEY unset — demo works 100% offline)"
 fi
