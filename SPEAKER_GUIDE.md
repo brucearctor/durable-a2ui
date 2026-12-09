@@ -12,7 +12,7 @@
 2. **Verify & Start the Full Stack**
    ```bash
    nix develop -c make e2e
-   nix develop -c make demo
+   nix develop -c make demo          # or: nix develop -c make demo-offline
    ```
 3. **Audience Mobile QR & Tunnel Setup (For Live Voting & Mobile Cutoff Demo)**
    - In a second terminal, start the Cloudflare Tunnel for the audience kiosk (port 5174):
