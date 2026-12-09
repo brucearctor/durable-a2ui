@@ -54,10 +54,13 @@ for _ in $(seq 1 20); do
 done
 
 echo "=== [2/7] Verifying Health, Slides, and A2A v2.8 Agent Cards ==="
-curl -sf http://localhost:18000/api/health | grep -q '"status":"ok"'
-curl -sfL http://localhost:18000/slides | grep -q "The Agent Interoperability Stack"
+curl -sf http://localhost:18000/api/health >"$E2E_TMP/health.json"
+grep -q '"status":"ok"' "$E2E_TMP/health.json"
+curl -sfL http://localhost:18000/slides >"$E2E_TMP/slides.html"
+grep -q "The Agent Interoperability Stack" "$E2E_TMP/slides.html"
 for port in 9001 9002 9003 9004; do
-  curl -sf "http://localhost:${port}/.well-known/agent-card.json" | grep -q '"protocolVersion"'
+  curl -sf "http://localhost:${port}/.well-known/agent-card.json" >"$E2E_TMP/card_${port}.json"
+  grep -q '"protocolVersion"' "$E2E_TMP/card_${port}.json"
 done
 echo "  -> Health, Slides, and 4 A2A Agent Cards verified!"
 sleep 1.0

@@ -12,7 +12,7 @@ Every backend component—workflows, multi-agent orchestration, remote A2A serve
 > 📜 **Prior Work & Related Presentations:**
 > * **Prior Work (Python Prototype):** [brucearctor/a2ui-workflow-streams](https://github.com/brucearctor/a2ui-workflow-streams)
 > * **Presentation Deck 1 (Talk Slides):** [Google Slides: The Agent Interoperability Stack](https://docs.google.com/presentation/d/12E7tx-6DkCLqqWFvItu_chxdHILgFS69X9Iu0g6FOb8/edit?slide=id.p#slide=id.p) (also served locally as an interactive offline HTML deck at `http://localhost:8000/slides`)
-> * **Presentation Deck 2 (Companion Visuals):** [Google Slides: Architecture & Visuals](https://docs.google.com/presentation/d/1bpdmA4iASw5f3rqMmR9joUri--oGDc7iSn9tS7TW3QM/edit?slide=id.p#slide=id.p)
+> * **Presentation Deck 2 (Companion Visuals):** [Google Slides: Architecture & Visuals](https://docs.google.com/presentation/d/1kVJd2UQrwB2DN_zWz_v-Zbk-kUvvZS3T4w0nR9mVxFY/edit?slide=id.p#slide=id.p)
 
 ---
 
