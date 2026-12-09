@@ -66,6 +66,13 @@ func (st *SubscriberTracker) Leave(workflowID string, ch chan int) {
 	}
 }
 
+// Count returns the number of active SSE subscribers for workflowID.
+func (st *SubscriberTracker) Count(workflowID string) int {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	return len(st.clients[workflowID])
+}
+
 // NewTopicSSEHandler creates an HTTP Server-Sent Events handler that streams
 // Temporal workflowstreams topics and falls back to the a2ui_stream_state
 // Temporal Query Handler when a workflow has already reached COMPLETED state.

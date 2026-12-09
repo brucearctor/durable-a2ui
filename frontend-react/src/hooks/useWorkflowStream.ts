@@ -51,18 +51,38 @@ function classifyMessage(msg: A2uiMessage): { type: string; summary: string } {
   if ('deleteSurface' in msg) {
     return { type: 'deleteSurface', summary: (msg as any).deleteSurface.surfaceId };
   }
+  if ('trace' in msg) {
+    const t = (msg as any).trace;
+    return { type: 'trace', summary: t?.summary || t?.stage || 'trace' };
+  }
+  if ('chat' in msg) {
+    const c = (msg as any).chat;
+    return { type: 'chat', summary: c?.text || c?.sender || 'chat' };
+  }
   return { type: 'unknown', summary: JSON.stringify(msg).slice(0, 60) };
 }
 
 /**
  * Safely process an A2UI message, replacing existing surfaces when re-created
- * and ignoring benign replay errors.
+ * and ignoring benign replay errors or non-A2UI sideband frames (trace/chat).
  */
 function safeProcess(
   processor: MessageProcessor<any>,
   msg: A2uiMessage,
   isReplay = false,
 ): void {
+  if (
+    !msg ||
+    typeof msg !== 'object' ||
+    !(
+      'createSurface' in msg ||
+      'updateComponents' in msg ||
+      'updateDataModel' in msg ||
+      'deleteSurface' in msg
+    )
+  ) {
+    return;
+  }
   try {
     if ('createSurface' in msg) {
       const cs = (msg as any).createSurface;
