@@ -2,7 +2,7 @@
 # editorconfig-checker, gitleaks, gosec, govulncheck, trivy, and nodejs;
 # every target below runs inside `nix develop`.
 
-.PHONY: build test lint fmt hygiene clean security scan-vuln scan-sast scan-secrets scan-deps setup demo e2e slides
+.PHONY: build test lint fmt hygiene clean security scan-vuln scan-sast scan-secrets scan-deps setup demo demo-offline e2e slides
 
 build:
 	@mkdir -p backend/bin
@@ -54,6 +54,9 @@ setup:
 
 demo:
 	./scripts/run-demo.sh
+
+demo-offline:
+	OFFLINE_MODE=true ./scripts/run-demo.sh
 
 e2e:
 	bash ./scripts/e2e.sh
