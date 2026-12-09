@@ -16,7 +16,10 @@ test:
 lint:
 	go -C backend vet ./...
 	cd backend && golangci-lint run ./...
+	npm --prefix frontend-react run lint
 	npm --prefix frontend-react run build
+	npm --prefix frontend-audience run lint
+	npm --prefix frontend-audience run build
 
 fmt:
 	gofmt -s -w backend

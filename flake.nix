@@ -46,7 +46,6 @@
           ];
 
           shellHook = ''
-            export GONOSUMDB="*"
             echo "⚡ durable-a2ui (Go + ADK + A2A + A2UI + Temporal) dev shell"
             echo "   go:          $(go version)"
             echo "   node:        $(node --version)"
